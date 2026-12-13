@@ -25,16 +25,14 @@
                     }
                 }
 
+                var movieUrl = 'discover/movie?with_origin_country=SU&primary_release_date.lte=1991-12-31&sort_by=vote_count.desc';
+                var tvUrl = 'discover/tv?with_origin_country=SU&first_air_date.lte=1991-12-31&sort_by=vote_count.desc';
+
                 // Row 1: USSR Movies (pre-1991)
-                tmdb.get('discover/movie', {
-                    with_origin_country: 'SU',
-                    'primary_release_date.lte': '1991-12-31',
-                    sort_by: 'vote_count.desc',
-                    page: 1
-                }, function (json) {
+                tmdb.get(movieUrl, {}, function (json) {
                     json.title = 'Советские фильмы (СССР)';
                     json.source = 'tmdb';
-                    json.url = 'discover/movie?with_origin_country=SU&primary_release_date.lte=1991-12-31&sort_by=vote_count.desc';
+                    json.url = movieUrl;
                     customRows[0] = json;
                     finish();
                 }, function () {
@@ -42,15 +40,10 @@
                 });
 
                 // Row 2: USSR Series (pre-1991)
-                tmdb.get('discover/tv', {
-                    with_origin_country: 'SU',
-                    'first_air_date.lte': '1991-12-31',
-                    sort_by: 'vote_count.desc',
-                    page: 1
-                }, function (json) {
+                tmdb.get(tvUrl, {}, function (json) {
                     json.title = 'Советские сериалы (СССР)';
                     json.source = 'tmdb';
-                    json.url = 'discover/tv?with_origin_country=SU&first_air_date.lte=1991-12-31&sort_by=vote_count.desc';
+                    json.url = tvUrl;
                     customRows[1] = json;
                     finish();
                 }, function () {
