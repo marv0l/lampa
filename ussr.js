@@ -2,7 +2,6 @@
     'use strict';
 
     function startPlugin() {
-        // Row 1: Soviet Movies (pre-1991)
         Lampa.ContentRows.add({
             name: 'ussr_movies',
             title: 'Советские фильмы (СССР)',
@@ -16,15 +15,16 @@
                         sort_by: 'vote_count.desc',
                         page: params.page || 1
                     }, function (json) {
+                        json.title = 'Советские фильмы (СССР)';
+                        json.source = 'tmdb';
                         call(json);
                     }, function () {
-                        call({ results: [] });
+                        call({ results: [], title: 'Советские фильмы (СССР)' });
                     });
                 };
             }
         });
 
-        // Row 2: Soviet TV Series (pre-1991)
         Lampa.ContentRows.add({
             name: 'ussr_series',
             title: 'Советские сериалы (СССР)',
@@ -38,9 +38,11 @@
                         sort_by: 'vote_count.desc',
                         page: params.page || 1
                     }, function (json) {
+                        json.title = 'Советские сериалы (СССР)';
+                        json.source = 'tmdb';
                         call(json);
                     }, function () {
-                        call({ results: [] });
+                        call({ results: [], title: 'Советские сериалы (СССР)' });
                     });
                 };
             }
